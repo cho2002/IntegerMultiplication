@@ -1,0 +1,105 @@
+// Karatsuba Multiplication
+
+class Solution {
+public:
+
+    string add(string a, string b) {
+        string ans = "";
+        int i = a.size() - 1;
+        int j = b.size() - 1;
+        int carry = 0;
+
+        while (i >= 0 || j >= 0 || carry) {
+            int sum = carry;
+
+            if (i >= 0) sum += a[i--] - '0';
+            if (j >= 0) sum += b[j--] - '0';
+
+            ans += char(sum % 10 + '0');
+            carry = sum / 10;
+        }
+
+        reverse(ans.begin(), ans.end());
+        return ans;
+    }
+
+    string subtract(string a, string b) {
+        // Assumes a >= b
+        string ans = "";
+        int i = a.size() - 1;
+        int j = b.size() - 1;
+        int borrow = 0;
+
+        while (i >= 0) {
+            int sub = (a[i] - '0') - borrow;
+
+            if (j >= 0)
+                sub -= b[j] - '0';
+
+            if (sub < 0) {
+                sub += 10;
+                borrow = 1;
+            }
+            else {
+                borrow = 0;
+            }
+
+            ans += char(sub + '0');
+            i--;
+            j--;
+        }
+
+        reverse(ans.begin(), ans.end());
+
+        int k = 0;
+        while (k < ans.size() - 1 && ans[k] == '0')
+            k++;
+
+        return ans.substr(k);
+    }
+
+    string multiply(string a, string b) {
+
+        if (a == "0" || b == "0")
+            return "0";
+
+        if (a.size() == 1 && b.size() == 1) {
+            int x = (a[0] - '0') * (b[0] - '0');
+            return to_string(x);
+        }
+
+        int n = max(a.size(), b.size());
+
+        while (a.size() < n) a = "0" + a;
+        while (b.size() < n) b = "0" + b;
+
+        int m = n / 2;
+
+        string a1 = a.substr(0, n - m);
+        string a2 = a.substr(n - m);
+
+        string b1 = b.substr(0, n - m);
+        string b2 = b.substr(n - m);
+
+        string P = multiply(a1, b1);
+        string Q = multiply(a2, b2);
+
+        string R = multiply(add(a1, a2), add(b1, b2));
+
+        string S = subtract(subtract(R, P), Q);
+
+        for (int i = 0; i < 2 * m; i++)
+            P += "0";
+
+        for (int i = 0; i < m; i++)
+            S += "0";
+
+        string ans = add(add(P, S), Q);
+
+        int i = 0;
+        while (i < ans.size() - 1 && ans[i] == '0')
+            i++;
+
+        return ans.substr(i);
+    }
+};
