@@ -1,0 +1,70 @@
+## Divide and Conquer Multiplication
+
+class Solution {
+public:
+
+    string add(string a, string b) {
+        string ans = "";
+        int i = a.size() - 1;
+        int j = b.size() - 1;
+        int carry = 0;
+
+        while (i >= 0 || j >= 0 || carry) {
+            int sum = carry;
+
+            if (i >= 0) sum += a[i--] - '0';
+            if (j >= 0) sum += b[j--] - '0';
+
+            ans += char(sum % 10 + '0');
+            carry = sum / 10;
+        }
+
+        reverse(ans.begin(), ans.end());
+        return ans;
+    }
+
+    string multiply(string a, string b) {
+
+        if (a == "0" || b == "0")
+            return "0";
+
+        if (a.size() == 1 && b.size() == 1) {
+            int x = (a[0] - '0') * (b[0] - '0');
+            return to_string(x);
+        }
+
+        int n = max(a.size(), b.size());
+
+        while (a.size() < n) a = "0" + a;
+        while (b.size() < n) b = "0" + b;
+
+        int m = n / 2;
+
+        string a1 = a.substr(0, n - m);
+        string a2 = a.substr(n - m);
+
+        string b1 = b.substr(0, n - m);
+        string b2 = b.substr(n - m);
+
+        string ac = multiply(a1, b1);
+        string ad = multiply(a1, b2);
+        string bc = multiply(a2, b1);
+        string bd = multiply(a2, b2);
+
+        string cross = add(ad, bc);
+
+        for (int i = 0; i < 2 * m; i++)
+            ac += "0";
+
+        for (int i = 0; i < m; i++)
+            cross += "0";
+
+        string ans = add(add(ac, cross), bd);
+
+        int i = 0;
+        while (i < ans.size() - 1 && ans[i] == '0')
+            i++;
+
+        return ans.substr(i);
+    }
+};
