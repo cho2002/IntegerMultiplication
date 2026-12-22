@@ -1,4 +1,4 @@
-##Conventional Multiplication: 
+## Conventional Multiplication: 
 ## Suppose we want to multiply two n-digits numbers.Then, multiply each digit of the first number with every digit of the second number.
 
 class Solution {
