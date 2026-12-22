@@ -1,4 +1,4 @@
-## Divide and Conquer Multiplication
+// Divide and Conquer Multiplication
 
 class Solution {
 public:
